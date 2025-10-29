@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/v1") // Using /v1 as per assignment
@@ -84,5 +85,17 @@ public class CatalogController {
     public ResponseEntity<Void> deleteEvent(@PathVariable Long id) {
         catalogService.deleteEvent(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/events/{id}/status")
+    public Event updateEventStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> statusUpdate) {
+
+        String newStatus = statusUpdate.get("status");
+        if (newStatus == null || newStatus.isEmpty()) {
+            throw new RuntimeException("New status must be provided in the request body, e.g., {\"status\": \"CANCELLED\"}");
+        }
+        return catalogService.updateEventStatus(id, newStatus);
     }
 }

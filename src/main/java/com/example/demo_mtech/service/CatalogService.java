@@ -69,4 +69,23 @@ public class CatalogService {
     }
 
     public void deleteEvent(Long eventId) { eventRepository.deleteById(eventId); }
+
+    /**
+     * Updates only the status of a specific event.
+     * @param eventId The ID of the event to update.
+     * @param newStatus The new status (e.g., "CANCELLED", "SOLD_OUT").
+     * @return The updated Event object.
+     */
+    public Event updateEventStatus(Long eventId, String newStatus) {
+        // 1. Find the event
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new RuntimeException("Event not found with ID: " + eventId));
+
+        // 2. Update the status
+        event.setStatus(newStatus);
+
+        // 3. Save and return the updated event
+        return eventRepository.save(event);
+    }
 }
+
